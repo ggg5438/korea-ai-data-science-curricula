@@ -1,9 +1,4 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Read a finalized 2025 snapshot without converting uncertainty into zero.
-
-This successor does not use the legacy binary mandatory loader. It contains
-no curriculum data and does not authorize the current working review roster.
-"""
 from pathlib import Path
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
@@ -111,12 +106,6 @@ def load_dataset(directory: Path) -> Dataset:
     return Dataset(tuple(programs),tuple(courses),revision)
 
 def program_domain_summary(dataset: Dataset, program_id: str, domain: int) -> dict:
-    """Describe documented records while retaining credit and inventory gaps.
-
-    Requirement categories remain separate. A mandatory choice option is never
-    converted into an individually required course. No student completion or
-    exposure is inferred from these fields.
-    """
     if domain not in range(1,6):raise ValueError('Domain must be 1 to 5')
     program=next((p for p in dataset.programs if p.program_id==program_id),None)
     if program is None:raise KeyError(program_id)

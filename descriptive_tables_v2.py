@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Generate descriptive tables from one finalized, hash-bound 2025 input set."""
+"""Generate descriptive tables."""
 from pathlib import Path
 from decimal import Decimal
 import argparse

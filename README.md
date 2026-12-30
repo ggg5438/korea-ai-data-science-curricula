@@ -1,10 +1,10 @@
-# AI and data science education in South Korea
+# Health professions curricula in South Korea
 
-This repository contains the Python code used to compare course offerings, requirements, credits, and timing across 63 medical, dental, and Korean medicine programs.
+This Python code compares course offerings, requirements, credits, and timing across 63 medical, dental, and Korean medicine programs.
 
 ## Usage
 
-Use Python 3.11 or 3.12. Run `python analysis.py --help` for the input file names and options. With the validated study files, run
+Use Python 3.11 or 3.12. Place the validated files `programs.csv`, `courses.csv`, `placement_reconciliation.csv`, and `dataset_manifest.json` in `../inputs`. Run the analysis from the repository directory.
 
 ```sh
 python analysis.py --data ../inputs --exclude-title "TITLE" --out ../results

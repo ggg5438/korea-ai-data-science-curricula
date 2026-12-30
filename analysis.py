@@ -1,20 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""AI and data science education in South Korean health professions programs.
-
-Analysis code only. No input files, aggregate results or images are distributed.
-Use Python 3.11 or 3.12. For figures install matplotlib, numpy and Pillow.
-The optional paired-ratings analysis also needs openpyxl.
-
-    python analysis.py --data PATH_TO_FINAL_TABLES --exclude-title TITLE --out NEW_RESULTS_DIR
-    python analysis.py --data PATH_TO_FINAL_TABLES --exclude-title TITLE --out NEW_RESULTS_DIR --figures
-    python analysis.py --help
-
-Start with harmonized programs.csv, courses.csv, placement_reconciliation.csv
-and dataset_manifest.json from the authorized analysis environment. The
-validation module documents the columns, accepted codes and consistency checks.
-Manual eligibility decisions and institutional source documents are excluded.
-Keep all inputs and outputs outside this repository.
-"""
+"""Compare course offerings, requirements, credits, and timing."""
 import argparse
 from pathlib import Path
 
@@ -26,7 +11,6 @@ from routes import summarize, read, save, groups
 
 
 def coverage(data, out):
-    """Count each program once per outcome, including dual-domain courses."""
     frame = read(data / "programs.csv")
     rows = read(data / "courses.csv")
     table = []

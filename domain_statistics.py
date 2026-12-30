@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Summarize the preserved collection with corrected placement harmonization."""
 from pathlib import Path
 from collections import Counter
 import json

@@ -1,8 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Additional descriptive analyses of the restored curriculum records. Python 3.12.
-Usage: python routes.py --data replay/data --output routes
-Optional --plot uses Matplotlib to render the revised Figure 2.
-"""
+"""Summarize course requirements by program."""
 import argparse, csv, json, re, unicodedata
 from collections import Counter
 from pathlib import Path

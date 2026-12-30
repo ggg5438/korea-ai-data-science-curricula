@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Render Supplementary Figures S1-S4 and export the plotted values."""
+"""Draw the supplementary figures and export plotted values."""
 from __future__ import annotations
 
 import argparse
@@ -113,7 +113,6 @@ def configure(output: Path) -> dict:
 
 
 def save(fig, output: Path, name: str) -> None:
-    """Use a fixed canvas, preserving the 1200-pixel upload limit."""
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     width, height = fig.canvas.get_width_height()
@@ -136,8 +135,6 @@ def save(fig, output: Path, name: str) -> None:
                 metadata={"CreationDate": None, "ModDate": None, "Creator": "publication_figures_v4.py"})
     from PIL import Image
     with Image.open(png) as im:
-        # An upright chart can be wider than tall on a portrait manuscript page.
-        # Page orientation is checked on the Word sections, not the PNG aspect.
         if im.width > 1200 or im.height > 1200:
             raise ValueError(f"Noncompliant dimensions in {name}: {im.size}")
         if "A" in im.getbands() and im.getchannel("A").getextrema() != (255, 255):

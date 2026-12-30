@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Within-program comparisons of nonexclusive domain labels. Standard library only."""
 import argparse, csv, json, itertools
 from collections import Counter
 from pathlib import Path
@@ -28,7 +27,6 @@ def analyse(data,out,exclude_title):
             counts=Counter()
             for p in frame:
                 courses=[c for c in rows if c['Program_ID']==p['Program_ID']]
-                # Pairs are ordered by domain, never by calendar year.
                 pair=[(a,b) for a,b in itertools.product(courses,repeat=2) if a[x]=='1' and b[y]=='1']
                 if not pair: continue
                 diff=[(a,b) for a,b in pair if a['Course_ID']!=b['Course_ID']]

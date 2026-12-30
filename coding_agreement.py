@@ -1,5 +1,4 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Reproduce agreement for the original workbook, without later confirmations."""
 import json
 from openpyxl import load_workbook
 def generate(workbook,out):

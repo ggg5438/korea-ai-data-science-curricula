@@ -1,9 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Regenerate the plotting frequencies for the main figures from the final records.
-
-Run on finalized CSV files. Input and output folders must be separate. No program
-codes, school names, titles or links across panels are written to these files.
-"""
+"""Tabulate counts for the main figures."""
 from collections import Counter, defaultdict
 from pathlib import Path
 import argparse, csv, json, hashlib

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Draw the JAMIA multipanel figures from anonymous, panel-specific counts."""
+"""Draw the main figures."""
 from pathlib import Path
 from collections import Counter, defaultdict
 from statistics import mean,median
@@ -19,7 +19,6 @@ INK='#202020'
 P=['#4878D0','#EE854A','#6ACC64']
 NAMES=['Medicine','Dentistry','Korean medicine']
 PROF=dict(zip(G,P))
-# Quantitative foundations combines mathematics and programming in this edition.
 COL=['#956CB4','#DC7EC0','#878787','#926843','#D65F5F']
 LAB=['Quantitative\nfoundations','AI and machine\nlearning','Data science','Health\ninformatics','Clinical\napplications']
 ONE=['Quantitative foundations','AI and machine learning','Data science','Health informatics','Clinical applications']
@@ -35,7 +34,6 @@ mpl.rcParams.update({'font.family':font,'font.size':8.4,'axes.labelsize':8.6,
 def fig(h):
     return plt.figure(figsize=(W,h),dpi=150)
 def axes(f,x,y,w,h):
-    # Dimensions in inches from the upper left.
     H=f.get_figheight()
     return f.add_axes([x/W,1-(y+h)/H,w/W,h/H])
 def label(f,k,x,y,s=''):
@@ -59,7 +57,6 @@ def rows(path,key):
 def expand(path,key):
     return [r for r in rows(path,key) for _ in range(int(r['frequency']))]
 def dot(ax,x,y,dx,fc,edge,ms,lw=.43,dy=0):
-    # Ties are displaced in screen points, preserving exact coordinates in data.
     trans=ax.transData+ScaledTranslation(dx/72,dy/72,ax.figure.dpi_scale_trans)
     ax.plot([x],[y],marker='o',ms=ms,mec=edge,mfc=fc,mew=lw,ls='',
             clip_on=False,transform=trans,zorder=5)
@@ -74,7 +71,6 @@ def points(ax,records,xkey,ykey,flag=None,step=6.3,ms=5.2):
             dx=(j-(len(rr)-1)/2)*step
             dy=0
             if xkey=='known' and x==y:
-                # Move tied points along the identity line rather than across it.
                 slope=ax.transData.get_matrix()[1,1]/ax.transData.get_matrix()[0,0]
                 dx/=np.hypot(1,slope)
                 dy=dx*slope
@@ -99,7 +95,6 @@ def means(ax,rr,key,ylim,yticks,title,flag=None):
         for r in ar:ylevels[float(r[key])].append(r)
         for y,points_at_y in ylevels.items():
             n=len(points_at_y)
-            # One mark per program, including baseline observations.
             step=min(3.9,(30.0 if ylim<12 and key!='known' else 28.5)/max(n-1,1))
             size=min(2.85,step*.88)
             for j,r in enumerate(sorted(points_at_y,key=lambda k:k.get(flag,'0'))):
